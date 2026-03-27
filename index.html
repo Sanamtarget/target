@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Санам | Дерзкий Таргетолог</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #f4f4f4;
+            --acid: #ccff00;
+            --neon-pink: #ff007a;
+            --wa-color: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none;
+            /* Custom cursor */
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        h1,
+        h2,
+        h3,
+        .bold-text {
+            font-family: 'Unbounded', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--acid);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+
+        .cursor.hovering {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(204, 255, 0, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Marquee / Бегущая строка */
+        .marquee-container {
+            width: 100%;
+            background: var(--acid);
+            color: #000;
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            transform: rotate(-2deg);
+            margin: 40px 0;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 15s linear infinite;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .marquee-content span {
+            padding: 0 20px;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, rgba(204, 255, 0, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .subtitle {
+            color: var(--acid);
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 30px;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text);
+            position: relative;
+        }
+
+        h1 span {
+            color: var(--acid);
+            -webkit-text-stroke: 0;
+            display: block;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #b0b0b0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--acid);
+            color: #000;
+            font-family: 'Unbounded', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 0;
+            position: relative;
+            transition: all 0.3s;
+            border: 2px solid var(--acid);
+            box-shadow: 8px 8px 0px var(--neon-pink);
+        }
+
+        .btn:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 4px 4px 0px var(--neon-pink);
+            background: var(--neon-pink);
+            color: #fff;
+            border-color: var(--neon-pink);
+        }
+
+        /* Cards Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: #111;
+            padding: 40px 30px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--acid);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: 0;
+        }
+
+        .card:hover::before {
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            border-color: var(--acid);
+            transform: translateY(-10px);
+        }
+
+        .card * {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+
+        .card:hover h3,
+        .card:hover p,
+        .card:hover .step-num {
+            color: #000;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            font-size: 1.2rem;
+            color: var(--acid);
+            font-family: 'Unbounded', sans-serif;
+        }
+
+        /* Steps */
+        .step-num {
+            font-family: 'Unbounded', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #333;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glitch text effect for hover */
+        .glitch-hover:hover {
+            animation: glitch 0.3s linear infinite;
+            color: var(--neon-pink);
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0)
+            }
+
+            20% {
+                transform: translate(-2px, 2px)
+            }
+
+            40% {
+                transform: translate(-2px, -2px)
+            }
+
+            60% {
+                transform: translate(2px, 2px)
+            }
+
+            80% {
+                transform: translate(2px, -2px)
+            }
+
+            100% {
+                transform: translate(0)
+            }
+        }
+
+        .wa-btn {
+            background: var(--wa-color);
+            border-color: var(--wa-color);
+            box-shadow: 8px 8px 0px #1a9347;
+            color: #000;
+        }
+
+        .wa-btn:hover {
+            background: #1a9347;
+            border-color: #1a9347;
+            box-shadow: 4px 4px 0px #0f5c2b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cursor" id="cursor"></div>
+
+    <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="container reveal">
+            <span class="subtitle">Привет, я Санам — твой таргетолог</span>
+            <h1>ХВАТИТ СЛИВАТЬ <br><span>БЮДЖЕТ</span></h1>
+            <p>Я настрою вам таргет так, что вы устанете обрабатывать заявки. Добавлю дерзости в ваш маркетинг и приведу
+                горячих клиентов.</p>
+            <a href="https://wa.me/77000000000" class="btn wa-btn">Обсудить проект</a>
+        </div>
+    </section>
+
+    <!-- Бегущая строка (изюминка) -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>ТАРГЕТ</span><span>•</span>
+            <span>ЗАЯВКИ</span><span>•</span>
+            <span>САНАМ</span><span>•</span>
+            <span>РАКЕТА В ПРОДАЖАХ</span><span>•</span>
+            <span>ТАРГЕТ</span><span>•</span>
+            <span>ЗАЯВКИ</span><span>•</span>
+            <span>САНАМ</span><span>•</span>
+            <span>РАКЕТА В ПРОДАЖАХ</span><span>•</span>
+            <span>ТАРГЕТ</span><span>•</span>
+            <span>ЗАЯВКИ</span><span>•</span>
+            <span>САНАМ</span><span>•</span>
+            <span>РАКЕТА В ПРОДАЖАХ</span><span>•</span>
+        </div>
+    </div>
+
+    <section class="reveal">
+        <div class="container">
+            <h2 class="section-title glitch-hover">ЧТО ТЫ ПОЛУЧИШЬ?</h2>
+            <p class="section-desc">Конкретные действия, а не пустые обещания</p>
+
+            <div class="grid">
+                <div class="card">
+                    <span class="card-icon">🔥</span>
+                    <h3>Мощный таргет</h3>
+                    <p>Настрою рекламные кампании, которые бьют точно в цель и приводят вашу аудиторию.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🧠</span>
+                    <h3>Анализ стратегии</h3>
+                    <p>Разберем текущие ошибки. Найдем дыры, куда утекают ваши деньги.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">📈</span>
+                    <h3>План захвата</h3>
+                    <p>Пошаговая стратегия масштабирования и кратного роста заявок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="container">
+            <h2 class="section-title glitch-hover">ДЛЯ КОГО?</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Экспертам и блогерам</h3>
+                    <p>Выведем запуски на новый уровень, стабилизируем поток аудитории.</p>
+                </div>
+                <div class="card">
+                    <h3>Малому бизнесу</h3>
+                    <p>Построим систему лидогенерации, чтобы вы думали о продукте, а не о поиске клиентов.</p>
+                </div>
+                <div class="card">
+                    <h3>Тем, кто застрял</h3>
+                    <p>Нет заявок? Связки выгорели? Найдем новые неочевидные решения.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container"
+        style="transform: rotate(2deg); background: var(--neon-pink); color: #fff; box-shadow: 0 0 20px rgba(255,0,122,0.4);">
+        <div class="marquee-content" style="animation-direction: reverse;">
+            <span>БЕЗ ВОДЫ</span><span>•</span>
+            <span>ТОЛЬКО РЕЗУЛЬТАТ</span><span>•</span>
+            <span>САНАМ ТАРГЕТОЛОГ</span><span>•</span>
+            <span>БЕЗ ВОДЫ</span><span>•</span>
+            <span>ТОЛЬКО РЕЗУЛЬТАТ</span><span>•</span>
+            <span>САНАМ ТАРГЕТОЛОГ</span><span>•</span>
+            <span>БЕЗ ВОДЫ</span><span>•</span>
+            <span>ТОЛЬКО РЕЗУЛЬТАТ</span><span>•</span>
+            <span>САНАМ ТАРГЕТОЛОГ</span><span>•</span>
+        </div>
+    </div>
+
+    <section class="reveal">
+        <div class="container">
+            <h2 class="section-title">КАК МЫ РАБОТАЕМ</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="step-num">01</div>
+                    <h3>Заявка</h3>
+                    <p>Пишете мне в WhatsApp, обсуждаем ваши цели.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">02</div>
+                    <h3>Консультация</h3>
+                    <p>Анализ проекта и предложение стратегии.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">03</div>
+                    <h3>Запуск</h3>
+                    <p>Настраиваю таргет, креативы, тексты — всё под ключ.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">04</div>
+                    <h3>Профит</h3>
+                    <p>Получаете стабильный поток заявок и кайфуете.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal" style="text-align: center; padding-bottom: 8rem;">
+        <div class="container">
+            <h2 class="section-title glitch-hover">ГОТОВ РВАТЬ РЫНОК?</h2>
+            <p style="margin-bottom: 40px; font-size: 1.5rem; color: #b0b0b0;">Свяжись со мной прямо сейчас, и мы
+                обсудим план действий.</p>
+            <a href="https://wa.me/77000000000" class="btn wa-btn">Написать Санам в WhatsApp</a>
+        </div>
+    </section>
+
+    <script>
+        // Custom cursor logic
+        const cursor = document.getElementById('cursor');
+        const links = document.querySelectorAll('a, .card');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
+            link.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
+        });
+
+        // Reveal animations
+        document.addEventListener("DOMContentLoaded", function () {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = () => {
+                for (let i = 0; i < reveals.length; i++) {
+                    const windowHeight = window.innerHeight;
+                    const elementTop = reveals[i].getBoundingClientRect().top;
+                    const elementVisible = 100;
+
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            };
+
+            window.addEventListener("scroll", revealOnScroll);
+            revealOnScroll();
+
+            // Ensure marquee content has enough elements
+            const marquees = document.querySelectorAll('.marquee-content');
+            marquees.forEach(m => {
+                const clone = m.innerHTML;
+                m.innerHTML += clone; // Duplicate for smooth infinite scroll
+            });
+        });
+    </script>
+</body>
+
+</html>
